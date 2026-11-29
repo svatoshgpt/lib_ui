@@ -1043,7 +1043,7 @@ QTextImageFormat PrepareEmojiFormat(EmojiPtr emoji, int emojiHeight) {
 	result.setWidth(width / factor);
 	result.setHeight(size / factor);
 	result.setName(emoji->toUrl());
-	result.setVerticalAlignment(QTextCharFormat::AlignTop);
+	result.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 	return result;
 }
 
@@ -1071,7 +1071,7 @@ QTextImageFormat PrepareEmojiFormat(EmojiPtr emoji, style::font font) {
 			result.setProperty(
 				kCustomEmojiId,
 				CustomEmojiIdFromLink(replaceWith));
-			vertical = QTextCharFormat::AlignTop;
+			vertical = QTextCharFormat::AlignMiddle;
 		} else if (IsValidMarkdownLink(tag)) {
 			color = st::defaultTextPalette.linkFg->c;
 		} else if (tag == kTagBold) {
@@ -1137,7 +1137,7 @@ QTextImageFormat PrepareEmojiFormat(EmojiPtr emoji, style::font font) {
 		result.setBackground(QBrush());
 	}
 	if (result.objectType() == kCustomEmojiFormat) {
-		result.setVerticalAlignment(QTextCharFormat::AlignTop);
+		result.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 	}
 	return result;
 }
@@ -1799,7 +1799,7 @@ void InsertEmojiAtCursor(QTextCursor cursor, EmojiPtr emoji) {
 	const auto height = QFontMetrics(currentFormat.font()).height();
 	auto format = PrepareEmojiFormat(emoji, height);
 	ApplyTagFormat(format, currentFormat);
-	format.setVerticalAlignment(QTextCharFormat::AlignTop);
+	format.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 	cursor.insertText(kObjectReplacement, format);
 }
 
@@ -1815,12 +1815,12 @@ void InsertCustomEmojiAtCursor(
 	format.setProperty(kCustomEmojiText, text);
 	format.setProperty(kCustomEmojiLink, unique);
 	format.setProperty(kCustomEmojiId, CustomEmojiIdFromLink(link));
-	format.setVerticalAlignment(QTextCharFormat::AlignTop);
+	format.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 	format.setFont(field->st().style.font);
 	format.setForeground(field->st().textFg);
 	format.setBackground(QBrush());
 	ApplyTagFormat(format, currentFormat);
-	format.setVerticalAlignment(QTextCharFormat::AlignTop);
+	format.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 	format.setProperty(kTagProperty, TagWithAddedDroppingConflicts(
 		format.property(kTagProperty).toString(),
 		unique,
@@ -2276,7 +2276,7 @@ void InputField::updatePalette() {
 					updatedFormat.property(kTagProperty));
 				if (format.isImageFormat()
 					|| format.objectType() == kCustomEmojiFormat) {
-					format.setVerticalAlignment(QTextCharFormat::AlignTop);
+					format.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 				}
 				cursor.setPosition(fragment.position());
 				cursor.setPosition(till, QTextCursor::KeepAnchor);
@@ -5288,7 +5288,7 @@ void InputField::commitInstantReplacement(
 			result.setProperty(kCustomEmojiText, with);
 			result.setProperty(kCustomEmojiLink, unique);
 			result.setProperty(kCustomEmojiId, CustomEmojiIdFromLink(link));
-			result.setVerticalAlignment(QTextCharFormat::AlignTop);
+			result.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 			return result;
 		}
 		const auto use = Integration::Instance().defaultEmojiVariant(
@@ -5306,7 +5306,7 @@ void InputField::commitInstantReplacement(
 		base::RandomValue<uint32>());
 	ApplyTagFormat(format, cursor.charFormat());
 	if (format.isImageFormat() || format.objectType() == kCustomEmojiFormat) {
-		format.setVerticalAlignment(QTextCharFormat::AlignTop);
+		format.setVerticalAlignment(QTextCharFormat::AlignMiddle);
 		format.setProperty(kTagProperty, TagWithoutInstantViewMath(
 			format.property(kTagProperty).toString()));
 	}
